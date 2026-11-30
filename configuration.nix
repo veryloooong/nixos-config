@@ -29,12 +29,11 @@ in
         doCheck = false;
       });
     })
-    (
-      final: prev: {
-        # Your own overlays...
-      }
-    )
-  ] ++ flake-overlays;
+    (final: prev: {
+      # Your own overlays...
+    })
+  ]
+  ++ flake-overlays;
 
   # Nix
   nix.settings.experimental-features = [
@@ -252,6 +251,7 @@ in
 
     # utility
     pocl
+    proton-vpn
 
     # KDE (laptop)
     kdePackages.kup # Backup
@@ -315,7 +315,7 @@ in
               font_regexp='.*\.\(ttf\|ttc\|otb\|otf\|pcf\|pfa\|pfb\|bdf\)\(\.gz\)?'
             ''
             + (builtins.concatStringsSep "\n" (
-              builtins.map (pkg: ''
+              map (pkg: ''
                 find ${toString pkg} -regex "$font_regexp" \
                   -exec ln -sf -t "$out/share/fonts" '{}' \;
               '') fontsPkgs
@@ -351,13 +351,15 @@ in
   # Enable nix-ld to run all binaries
   programs.nix-ld = {
     enable = true;
-    libraries = options.programs.nix-ld.libraries.default ++ (with pkgs; [
-      libxcrypt
-      libxcrypt-legacy
-      coreutils
-      libgpg-error
-      libgcrypt
-    ]);
+    libraries =
+      options.programs.nix-ld.libraries.default
+      ++ (with pkgs; [
+        libxcrypt
+        libxcrypt-legacy
+        coreutils
+        libgpg-error
+        libgcrypt
+      ]);
   };
 
   # Enable flatpaks
@@ -409,8 +411,16 @@ in
   networking.nftables.enable = true;
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 22 3389 49374 9119 ];
-    allowedUDPPorts = [ 3389 49374 ];
+    allowedTCPPorts = [
+      22
+      3389
+      49374
+      9119
+    ];
+    allowedUDPPorts = [
+      3389
+      49374
+    ];
     trustedInterfaces = [
       "Mihomo"
     ];
@@ -498,10 +508,6 @@ in
 
   # virt-manager GUI
   programs.virt-manager.enable = true;
-
-  # VPN
-  services.mullvad-vpn.enable = true;
-  services.mullvad-vpn.gui.enable = true;
 
   # Tor SOCKS proxy (127.0.0.1:9050)
   services.tor = {
