@@ -396,7 +396,6 @@ flake-overlays:
       22
       3389
       49374
-      9119
     ];
     allowedUDPPorts = [
       3389
@@ -524,10 +523,6 @@ flake-overlays:
     secrets."deepseek-api-key" = { };
     secrets."zai-api-key" = { };
     secrets."github-token" = { };
-    secrets."telegram-bot-token" = { };
-    secrets."telegram-allowed-users" = { };
-    secrets."dashboard-auth-username" = { };
-    secrets."dashboard-auth-password" = { };
 
     # Template: write the decrypted API key into the user's home directory
     templates."deepseek-api-key" = {
@@ -537,7 +532,7 @@ flake-overlays:
     };
 
     # Z.ai (GLM) key, for Z.ai's Anthropic-compatible endpoint / GLM models.
-    # Exported as $ZAI_API_KEY by modules/zsh.nix and passed to Hermes below.
+    # Exported as $ZAI_API_KEY by modules/zsh.nix.
     templates."zai-api-key" = {
       content = "${config.sops.placeholder.zai-api-key}";
       path = "/home/veryloooong/.config/claude-code/zai-api-key";
@@ -549,28 +544,6 @@ flake-overlays:
     templates."github-token" = {
       content = "${config.sops.placeholder.github-token}";
       path = "/home/veryloooong/.config/claude-code/github-token";
-      owner = config.users.users.veryloooong.name;
-    };
-
-    # Dotenv form of the same keys. services.hermes-agent concatenates its
-    # environmentFiles into $HERMES_HOME/.env, and its gateway daemon runs
-    # outside the interactive shell that exports DEEPSEEK_API_KEY.
-    # Telegram credentials: single-host config, no conditional needed anymore.
-    # Dashboard basic-auth: the backend binds 0.0.0.0, so the auth gate is
-    # mandatory — these env entries provide it (hermes dashboard <user> writes
-    # the same fields into config.yaml; env shadows config).
-    templates."hermes-env" = {
-      content =
-        "DEEPSEEK_API_KEY=${config.sops.placeholder.deepseek-api-key}\n"
-        + "ZAI_API_KEY=${config.sops.placeholder.zai-api-key}\n"
-        + "GITHUB_TOKEN=${config.sops.placeholder.github-token}\n"
-        + ''
-          TELEGRAM_BOT_TOKEN=${config.sops.placeholder.telegram-bot-token}
-          TELEGRAM_ALLOWED_USERS=${config.sops.placeholder.telegram-allowed-users}
-          HERMES_DASHBOARD_BASIC_AUTH_USERNAME=${config.sops.placeholder.dashboard-auth-username}
-          HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=${config.sops.placeholder.dashboard-auth-password}
-        '';
-      path = "/home/veryloooong/.config/hermes/env";
       owner = config.users.users.veryloooong.name;
     };
   };

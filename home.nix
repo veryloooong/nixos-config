@@ -12,7 +12,6 @@
     inputs.zen-browser.homeModules.twilight
     inputs.vicinae.homeManagerModules.default
     inputs.sops-nix.homeManagerModules.sops
-    inputs.hermes-agent.homeManagerModules.default
     inputs.zalo-for-linux.homeModules.default
   ];
 
@@ -98,16 +97,6 @@
 
   # Zalo (upstream flake packaging, ZaDark variant)
   programs.zalo.enable = true;
-
-  # Hermes dashboard: reachable on LAN + tailnet (host 0.0.0.0). Any
-  # non-loopback bind engages the dashboard auth gate — credentials come from
-  # the HERMES_DASHBOARD_BASIC_AUTH_* entries in the hermes-env template
-  # (values live in secrets/secrets.yaml).
-  services.hermes-agent.backend = {
-    host = "0.0.0.0";
-    mode = "dashboard";
-    port = 9119;
-  };
 
   # === DEVELOPMENT ===
 
@@ -225,40 +214,6 @@
 
   # keepassxc
   xdg.autostart.enable = true;
-
-  # Hermes agent
-  services.hermes-agent = {
-    enable = true;
-    gateway.enable = true;
-    environmentFiles = [ "/home/veryloooong/.config/hermes/env" ];
-    environment = {
-      # The Chrome-for-Testing build hermes downloads cannot load its shared
-      # libraries on NixOS (exit 127). Point it at the system Chromium instead:
-      # browser_tool_install skips the CfT download entirely once this is set,
-      # so a `hermes tools` reinstall cannot break the browser again.
-      AGENT_BROWSER_EXECUTABLE_PATH = "/run/current-system/sw/bin/chromium";
-    };
-    settings = {
-      model = {
-        default = "zai/glm-5.3-flash";
-        provider = "auto";
-      };
-      # Local Chromium only; no cloud browser provider.
-      browser.cloud_provider = "local";
-      # Bots have no presence dot, so Hermes writes the bot's short
-      # description instead: "Online" on connect, "Offline" on clean exit.
-      gateway.platforms.telegram.extra = {
-        status_indicator = true;
-        status_online = "🟢 Online";
-        status_offline = "🔴 Offline";
-      };
-    };
-  };
-
-  programs.hermes-agent = {
-    enable = true;
-    desktop.enable = true;
-  };
 
   # do not touch
   home.stateVersion = "25.11";
