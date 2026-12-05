@@ -10,15 +10,11 @@ flake-overlays:
   ...
 }:
 
-let
-  microsoft-aptos = pkgs.callPackage ./custom/aptos.nix { inherit pkgs; };
-  mi-sans = import ./custom/mi-sans.nix { inherit pkgs; };
-  sf-pro = import ./custom/sf-pro.nix { inherit pkgs; };
-in
 {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration-laptop.nix
+    ./modules/fonts.nix
   ];
 
   # Overlays: keep this order — the module system sorts by file path, so
@@ -264,21 +260,6 @@ in
     fuse-overlayfs
     podman-compose
     crun
-  ];
-
-  # fonts
-  # fonts.fontDir.enable = true;
-  fonts.enableDefaultPackages = true;
-  fonts.packages = with pkgs; [
-    cascadia-code
-    inter
-    noto-fonts
-    noto-fonts-color-emoji
-    noto-fonts-cjk-sans
-    corefonts
-    microsoft-aptos
-    mi-sans
-    sf-pro
   ];
 
   # bindfs for theming
