@@ -230,13 +230,13 @@ flake-overlays:
     # productivity
     chromium
 
-    # development (laptop)
+    # development
     cmake
 
     # secure boot
     sbctl
 
-    # Gaming (laptop)
+    # Gaming
     protonup-qt
     (heroic.override {
       extraPkgs = pkgs: [
@@ -260,6 +260,12 @@ flake-overlays:
     fuse-overlayfs
     podman-compose
     crun
+
+    # security
+    aircrack-ng
+    iw
+    john
+    hcxtools
   ];
 
   # bindfs for theming
@@ -521,21 +527,12 @@ flake-overlays:
 
     # Declare the secret so sops-nix knows which key to extract from the YAML file
     secrets."deepseek-api-key" = { };
-    secrets."zai-api-key" = { };
     secrets."github-token" = { };
 
     # Template: write the decrypted API key into the user's home directory
     templates."deepseek-api-key" = {
       content = "${config.sops.placeholder.deepseek-api-key}";
       path = "/home/veryloooong/.config/claude-code/api-key";
-      owner = config.users.users.veryloooong.name;
-    };
-
-    # Z.ai (GLM) key, for Z.ai's Anthropic-compatible endpoint / GLM models.
-    # Exported as $ZAI_API_KEY by modules/zsh.nix.
-    templates."zai-api-key" = {
-      content = "${config.sops.placeholder.zai-api-key}";
-      path = "/home/veryloooong/.config/claude-code/zai-api-key";
       owner = config.users.users.veryloooong.name;
     };
 
