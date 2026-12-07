@@ -176,7 +176,6 @@ flake-overlays:
       "wheel"
       "libvirtd"
       "dialout"
-      "podman"
       "kvm"
     ]; # sudo access
     shell = pkgs.zsh;
@@ -255,11 +254,6 @@ flake-overlays:
     kdePackages.kcalc # Calculator
     kdePackages.qtstyleplugin-kvantum
     kdePackages.krdp
-
-    # Virtualisation
-    fuse-overlayfs
-    podman-compose
-    crun
 
     # security
     aircrack-ng
@@ -452,31 +446,8 @@ flake-overlays:
 
   # Virtualisation (KVM/QEMU via libvirtd, managed with virt-manager)
   virtualisation = {
-    containers.enable = true;
-    # (AI) Podman 6.0+ format: unqualified search registries for short container image names
-    containers.registries.settings = {
-      unqualified-search-registries = [
-        "docker.io"
-        "quay.io"
-      ];
-    };
-    oci-containers.backend = "podman";
-    podman = {
-      enable = true;
-      dockerCompat = true;
-      defaultNetwork.settings.dns_enabled = true;
-    };
-    # (AI) Podman storage configuration for rootful containers
-    containers.storage.rootful.settings = {
-      storage = {
-        driver = "overlay";
-        runroot = "/run/containers/storage";
-        graphroot = "/var/lib/containers/storage";
-        options.overlay = {
-          mount_program = "/run/current-system/sw/bin/fuse-overlayfs";
-        };
-      }; # storage
-    };
+    oci-containers.backend = "docker";
+    docker.enable = true;
 
     # libvirtd/QEMU: UEFI firmware, TPM (Windows 11), virtio-fs sharing
     libvirtd = {
