@@ -142,6 +142,8 @@
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/config/zellij/config.kdl";
     ".config/helix/config.toml".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/config/helix/config.toml";
+    "VMs/compose.yaml".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/config/vm/compose.yaml";
   };
 
   # === GAMING ===

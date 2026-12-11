@@ -1,0 +1,40 @@
+services:
+  windows:
+    image: dockurr/windows
+    environment:
+      VERSION: "11l"
+      CPU_CORES: "4"
+      RAM_SIZE: "4G"
+      DISK_SIZE: "64G"
+      PASSWORD: "${WINDOWS_PASSWORD:?Set WINDOWS_PASSWORD in .env}"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "127.0.0.1:8006:8006"
+      - "127.0.0.1:13389:3389"
+    volumes:
+      - ./windows-ltsc:/storage
+      - ./shared:/shared
+    stop_grace_period: 2m
+
+  kali:
+    image: qemux/qemu
+    environment:
+      BOOT: "kali"
+      CPU_CORES: "2"
+      RAM_SIZE: "2G"
+      DISK_SIZE: "25G"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "127.0.0.1:8008:8006"
+    volumes:
+      - ./kali:/storage
+      - ./shared:/shared
+    stop_grace_period: 2m
