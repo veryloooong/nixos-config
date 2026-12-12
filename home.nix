@@ -49,8 +49,6 @@
     kdePackages.krecorder
     officecli
     antigravity-cli
-    (callPackage ./custom/antigravity-app.nix { }) # Antigravity desktop app
-    opencode
     codex
     telegram-desktop
     (callPackage ./custom/ab-download-manager.nix { })
