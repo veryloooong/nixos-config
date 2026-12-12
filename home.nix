@@ -53,6 +53,7 @@
     opencode
     codex
     telegram-desktop
+    (callPackage ./custom/ab-download-manager.nix { })
 
     # browsers
     tor-browser
@@ -89,7 +90,7 @@
     qbittorrent
     vesktop
     vlc
-    (callPackage ./custom/limusic.nix { })
+    inputs.sonora.packages.${stdenv.hostPlatform.system}.default
 
     # wine
     inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.wine-ge

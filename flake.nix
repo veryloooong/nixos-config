@@ -18,6 +18,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-gaming.url = "github:fufexan/nix-gaming";
+    sonora.url = "github:sonorahq/sonora/stable";
     vicinae.url = "github:vicinaehq/vicinae";
     sops-nix = {
       url = "github:Mic92/sops-nix";
